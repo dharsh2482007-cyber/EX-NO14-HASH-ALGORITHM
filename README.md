@@ -29,7 +29,45 @@ To implement HASH ALGORITHM
 ## Program:
 
 
+
+#include <stdio.h>
+#include <string.h>
+
+unsigned int hashFunction(char str[])
+{
+    unsigned int hash = 0;
+    int i;
+
+    for(i = 0; str[i] != '\0'; i++)
+    {
+        hash = (hash * 31) + str[i];
+    }
+
+    return hash;
+}
+
+int main()
+{
+    char message[100];
+    unsigned int hash;
+
+    printf("Name: P. Priyadharshini\n");
+    printf("Experiment: Hash Algorithm\n\n");
+
+    printf("Enter the message: ");
+    scanf(" %[^\n]", message);
+
+    hash = hashFunction(message);
+
+    printf("\nHash Value: %u\n", hash);
+
+    return 0;
+}
+
+
 ## Output:
+
+<img width="1847" height="642" alt="image" src="https://github.com/user-attachments/assets/fa5b03eb-7332-46e3-bec9-d757f6f0428a" />
 
 ## Result:
 The program is executed successfully.
